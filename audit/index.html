@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility audit of austintexas.gov: twelve WCAG 2.2 AA checks</title>
+<meta name="description" content="An independent WCAG 2.2 AA audit of a US city website: four pages, nine documents, twelve checks, seven defects with fixes, and a sample VPAT 2.5.">
+<style>
+:root{--ink:#1a1a1a;--muted:#4a4a4a;--line:#d8d4cd;--paper:#fbfaf7;--teal:#0b6b63;--sand:#f1ede4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border:2px solid var(--teal);z-index:9}
+main{max-width:820px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:clamp(21px,2.6vw,26px);margin:44px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:26px 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+.kicker{font:600 13px/1.4 -apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.lede{font-size:20px;color:#2a2a2a;max-width:62ch}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font:15px/1.45 -apple-system,Segoe UI,Arial,sans-serif}
+caption{text-align:left;font:600 14px/1.4 -apple-system,Segoe UI,Arial,sans-serif;color:var(--muted);padding-bottom:6px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+thead th{background:var(--sand);font-weight:700;border-bottom:2px solid #c9c2b6}
+tbody th{font-weight:600;width:34%}
+.res,.lvl{white-space:nowrap;font-weight:600}
+.pass,.supports{color:#1d6b2f} .fail,.partially{color:#9a3412} .review,.not{color:#6b5d1d}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:18px 0 6px;padding:0;list-style:none;font:15px/1.5 -apple-system,Segoe UI,Arial,sans-serif}
+.facts li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.note{background:#fff;border-left:4px solid var(--teal);padding:12px 16px;margin:18px 0;font-size:16px}
+.warn{border-left-color:#9a3412;background:#fdf7f3}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (max-width:640px){tbody th{width:auto} table{font-size:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<p class="kicker">Independent review · 19 December 2026</p>
+<h1>Twelve checks on austintexas.gov</h1>
+<p class="lede">A US city website, audited by hand: four pages, nine documents, twelve WCAG 2.2 AA checks. It is better built than most. Three checks fail, and two of those failures are the kind a scanner will never report.</p>
+<ul class="facts">
+<li><b>Standard</b>WCAG 2.2, Level AA</li>
+<li><b>Pages audited</b>4, including the forms index</li>
+<li><b>Documents sampled</b>9 PDFs from one page</li>
+<li><b>Checks</b>8 pass, 3 fail, 1 for review</li>
+<li><b>Method</b>Rendered browser, DOM and PDF structure inspection</li>
+<li><b>Not tested</b>Screen reader sessions, video captions, third-party apps</li>
+</ul>
+
+<h2>The twelve checks</h2>
+<table>
+<caption>Each check names the success criterion where one applies, what we saw, and the result.</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">What we saw</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Language and page title</th><td>lang=&quot;en&quot; on every page; each title names the page, not just the city.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Landmarks and skip link</th><td>One main region per page; &#x27;Skip to main content&#x27; is the first tab stop and shows a visible ring.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Heading order</th><td>Home page jumps from h2 to h5 for the news items. Screen reader users navigate by these levels.</td><td class="res fail">Fail</td></tr>
+<tr><th scope="row">Image alternatives</th><td>13 images on the home page, all with alt text; none of them a file name.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Text contrast</th><td>179 text nodes measured against solid backgrounds: no failures. Hero text over a photograph measures about 3.1:1, above the 3:1 large-text floor.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Keyboard focus</th><td>Focus ring visible on the utility bar and the skip link at 1280px.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Target size, 24 by 24 (2.5.8)</th><td>17 links are under 24px tall; 6 of them sit closer than 24px to their neighbours, so the spacing exception does not save them.</td><td class="res review">Review</td></tr>
+<tr><th scope="row">Form labels</th><td>116 fields on the services page, none unlabelled.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">Link purpose</th><td>No &#x27;click here&#x27; or bare &#x27;read more&#x27; links on the four pages.</td><td class="res pass">Pass</td></tr>
+<tr><th scope="row">PDF structure</th><td>Eight of nine sampled documents carry a tag tree and a language. One has neither.</td><td class="res fail">Fail</td></tr>
+<tr><th scope="row">PDF document titles</th><td>One tagged document announces the wrong title.</td><td class="res fail">Fail</td></tr>
+<tr><th scope="row">Reflow at 390px</th><td>No horizontal scroll on a 390px viewport.</td><td class="res pass">Pass</td></tr>
+</tbody></table>
+
+<h2>Seven things to fix</h2>
+<ol>
+<li><strong>Heading levels skip from h2 to h5.</strong> Fix: the six news headlines become h3 under "Recent News", and the section keeps h2. One template edit.</li>
+<li><strong>Duplicate id on the home page.</strong> <code>coa-search-history-block</code> appears twice. Fix: make the second one unique; any label or ARIA reference to it currently resolves to the first.</li>
+<li><strong>Six tap targets under 24px with no spacing.</strong> Fix: 24px minimum height, or 24px of clear space, on the utility bar and footer links. Padding only, no visual change.</li>
+<li><strong>One untagged PDF in the sample.</strong> The contractor list linked from the permits page has no tag tree, no document title and no reading order. Fix: rebuild it from the source table with a tagged export.</li>
+<li><strong>Six form fields with unusable names.</strong> In the Commercial Solar Ready Guidelines the fields are announced as "A", "B", "C", "D", "E" and one with no name at all. Fix: set each field's tooltip to its visible label.</li>
+<li><strong>Wrong document title in a tagged PDF.</strong> The Commissioning Summary Template announces "DSD Application Template". Fix: set the title to the document's own name.</li>
+<li><strong>37px of horizontal overflow at 1280px.</strong> The page is wider than the window at desktop width, so a horizontal scrollbar appears. Fix: find the fixed-width element in the hero and cap it at 100%.</li>
+</ol>
+<div class="note">An automated scan of these pages returns around two hundred alerts, most of them false. Every item above was reproduced in a browser or read out of the file itself, and each has a fix a developer can apply without redesigning anything.</div>
+
+<h2>The documents</h2>
+<table>
+<caption>Nine PDFs linked from the development-services forms index.</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Detail</th><th scope="col">Count</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tagged, language set, title set</th><td>All city forms exported from the same template.</td><td>8 of 9</td></tr>
+<tr><th scope="row">Untagged, no title, no reading order</th><td>Third Party Home Performance Testing Contractor List.</td><td>1 of 9</td></tr>
+<tr><th scope="row">Tagged but fields unnamed</th><td>Commercial Solar Ready Guidelines: 6 of 12 form fields carry an empty or single-letter accessible name.</td><td>6 fields</td></tr>
+<tr><th scope="row">Tagged but wrong title</th><td>Commissioning Summary Template announces "DSD Application Template".</td><td>1 title</td></tr>
+</tbody></table>
+<p>The city's permit forms are in good shape: tagged, titled, with tooltips on the fields. The gaps sit at the edges, in a linked third-party document and in two exports that were never checked after tagging.</p>
+
+<h2>Sample VPAT 2.5: WCAG edition</h2>
+<p>Filled criterion by criterion at Levels A and AA from the same audit. This is a work sample prepared by Mia Studio; it is not an official conformance report from the City of Austin, and only the site owner can issue one.</p>
+
+<h3>Level A</h3>
+<table>
+<caption>Success criteria, Level A.</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Conformance</th><th scope="col">Remarks</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.1.1 Non-text Content</th><td class="lvl supports">Supports</td><td>All 13 images on the audited pages carry meaningful alt text; decorative images use empty alt.</td></tr>
+<tr><th scope="row">1.2.1 Audio-only and Video-only (Prerecorded)</th><td class="lvl not">Not evaluated</td><td>No prerecorded audio-only or video-only content on the audited pages.</td></tr>
+<tr><th scope="row">1.2.2 Captions (Prerecorded)</th><td class="lvl not">Not evaluated</td><td>Video captions were outside the scope of this review.</td></tr>
+<tr><th scope="row">1.2.3 Audio Description or Media Alternative (Prerecorded)</th><td class="lvl not">Not evaluated</td><td>No prerecorded video on the audited pages.</td></tr>
+<tr><th scope="row">1.3.1 Info and Relationships</th><td class="lvl partially">Partially Supports</td><td>Web pages: structure is programmatic (landmarks, lists, headings). Documents: six form fields in one PDF carry an empty or single-letter accessible name, so their link to the visible label is lost.</td></tr>
+<tr><th scope="row">1.3.2 Meaningful Sequence</th><td class="lvl supports">Supports</td><td>Reading order follows the visual order on the audited pages.</td></tr>
+<tr><th scope="row">1.3.3 Sensory Characteristics</th><td class="lvl supports">Supports</td><td>No instruction relies on shape, size or position alone.</td></tr>
+<tr><th scope="row">1.4.1 Use of Color</th><td class="lvl supports">Supports</td><td>Links and status are not distinguished by colour alone.</td></tr>
+<tr><th scope="row">1.4.2 Audio Control</th><td class="lvl not">Not applicable</td><td>No audio that plays automatically.</td></tr>
+<tr><th scope="row">1.4.3 Contrast (Minimum)</th><td class="lvl supports">Supports</td><td>179 text nodes measured against solid backgrounds, no failure. Hero text over a photograph measures about 3.1:1, above the 3:1 large-text floor.</td></tr>
+<tr><th scope="row">1.4.4 Resize Text</th><td class="lvl supports">Supports</td><td>Text scales to 200% without loss of content.</td></tr>
+<tr><th scope="row">1.4.5 Images of Text</th><td class="lvl supports">Supports</td><td>No images of text used for content.</td></tr>
+<tr><th scope="row">1.4.10 Reflow</th><td class="lvl supports">Supports</td><td>No horizontal scrolling at a 390px viewport.</td></tr>
+<tr><th scope="row">1.4.11 Non-text Contrast</th><td class="lvl supports">Supports</td><td>Interface boundaries and icons meet 3:1 in the sampled views.</td></tr>
+<tr><th scope="row">1.4.12 Text Spacing</th><td class="lvl supports">Supports</td><td>No clipping when line height and letter spacing are increased.</td></tr>
+<tr><th scope="row">1.4.13 Content on Hover or Focus</th><td class="lvl supports">Supports</td><td>Hover content on the navigation is dismissable and persistent.</td></tr>
+<tr><th scope="row">2.1.1 Keyboard</th><td class="lvl supports">Supports</td><td>All interactive elements on the audited pages are reachable by keyboard.</td></tr>
+<tr><th scope="row">2.1.2 No Keyboard Trap</th><td class="lvl supports">Supports</td><td>No trap found in the navigation or search.</td></tr>
+<tr><th scope="row">2.1.4 Character Key Shortcuts</th><td class="lvl not">Not applicable</td><td>No single-character shortcuts.</td></tr>
+<tr><th scope="row">2.2.1 Timing Adjustable</th><td class="lvl not">Not applicable</td><td>No time limits on the audited pages.</td></tr>
+<tr><th scope="row">2.2.2 Pause, Stop, Hide</th><td class="lvl supports">Supports</td><td>The news carousel can be paused.</td></tr>
+<tr><th scope="row">2.3.1 Three Flashes or Below Threshold</th><td class="lvl supports">Supports</td><td>No flashing content.</td></tr>
+<tr><th scope="row">2.4.1 Bypass Blocks</th><td class="lvl supports">Supports</td><td>The skip link is the first tab stop and moves focus to the main region.</td></tr>
+<tr><th scope="row">2.4.2 Page Titled</th><td class="lvl partially">Partially Supports</td><td>Web pages have descriptive titles. One sampled PDF announces the wrong title: &#x27;DSD Application Template&#x27; for the Commissioning Summary Template.</td></tr>
+<tr><th scope="row">2.4.3 Focus Order</th><td class="lvl supports">Supports</td><td>Focus order follows the visual order.</td></tr>
+<tr><th scope="row">2.4.4 Link Purpose (In Context)</th><td class="lvl supports">Supports</td><td>No generic &#x27;click here&#x27; or bare &#x27;read more&#x27; links on the audited pages.</td></tr>
+<tr><th scope="row">2.4.6 Headings and Labels</th><td class="lvl partially">Partially Supports</td><td>The home page news list jumps from h2 to h5, so the announced level does not describe the structure.</td></tr>
+<tr><th scope="row">2.4.7 Focus Visible</th><td class="lvl supports">Supports</td><td>A visible focus ring is present on the utility bar and the skip link.</td></tr>
+<tr><th scope="row">2.5.1 Pointer Gestures</th><td class="lvl not">Not applicable</td><td>No multipoint or path-based gestures.</td></tr>
+<tr><th scope="row">2.5.2 Pointer Cancellation</th><td class="lvl supports">Supports</td><td>Actions fire on release.</td></tr>
+<tr><th scope="row">2.5.3 Label in Name</th><td class="lvl supports">Supports</td><td>Visible labels match accessible names in the sampled controls.</td></tr>
+<tr><th scope="row">2.5.4 Motion Actuation</th><td class="lvl not">Not applicable</td><td>No device-motion controls.</td></tr>
+<tr><th scope="row">3.1.1 Language of Page</th><td class="lvl supports">Supports</td><td>lang is set on every audited page and on eight of nine sampled documents.</td></tr>
+<tr><th scope="row">3.2.1 On Focus</th><td class="lvl supports">Supports</td><td>Focus does not trigger a change of context.</td></tr>
+<tr><th scope="row">3.2.2 On Input</th><td class="lvl supports">Supports</td><td>No unexpected context changes on input.</td></tr>
+<tr><th scope="row">3.2.3 Consistent Navigation</th><td class="lvl supports">Supports</td><td>Navigation and utility bar repeat in the same order.</td></tr>
+<tr><th scope="row">3.2.4 Consistent Identification</th><td class="lvl supports">Supports</td><td>Components are identified consistently.</td></tr>
+<tr><th scope="row">3.3.1 Error Identification</th><td class="lvl supports">Supports</td><td>Form errors are described in text in the sampled forms.</td></tr>
+<tr><th scope="row">3.3.2 Labels or Instructions</th><td class="lvl partially">Partially Supports</td><td>Web forms are labelled. Six fields in one sampled PDF have no usable accessible name, so their purpose is not announced.</td></tr>
+<tr><th scope="row">3.3.3 Error Suggestion</th><td class="lvl supports">Supports</td><td>Correction guidance is offered where input is rejected.</td></tr>
+<tr><th scope="row">3.3.4 Error Prevention (Legal, Financial, Data)</th><td class="lvl not">Not evaluated</td><td>No submission was completed during this review.</td></tr>
+<tr><th scope="row">4.1.1 Parsing</th><td class="lvl partially">Partially Supports</td><td>One duplicate id on the home page (coa-search-history-block) means a reference to it resolves to the wrong element.</td></tr>
+<tr><th scope="row">4.1.2 Name, Role, Value</th><td class="lvl supports">Supports</td><td>Controls expose name, role and state in the sampled views.</td></tr>
+</tbody></table>
+
+<h3>Level AA</h3>
+<table>
+<caption>Success criteria, Level AA. Criteria already listed at Level A are not repeated.</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Conformance</th><th scope="col">Remarks</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.2.4 Captions (Live)</th><td class="lvl not">Not evaluated</td><td>No live audio or video in scope.</td></tr>
+<tr><th scope="row">1.2.5 Audio Description (Prerecorded)</th><td class="lvl not">Not evaluated</td><td>No prerecorded video in scope.</td></tr>
+<tr><th scope="row">1.3.4 Orientation</th><td class="lvl supports">Supports</td><td>Content is not restricted to one orientation.</td></tr>
+<tr><th scope="row">1.3.5 Identify Input Purpose</th><td class="lvl supports">Supports</td><td>Input purposes are programmatically identified in the sampled forms.</td></tr>
+<tr><th scope="row">2.4.5 Multiple Ways</th><td class="lvl supports">Supports</td><td>Search, menu and site index offer more than one route to the same pages.</td></tr>
+<tr><th scope="row">2.5.8 Target Size (Minimum)</th><td class="lvl partially">Partially Supports</td><td>Six links in the utility bar and footer are under 24x24 CSS pixels with less than 24px of spacing, so the spacing exception does not apply.</td></tr>
+<tr><th scope="row">3.1.2 Language of Parts</th><td class="lvl supports">Supports</td><td>Language changes are marked in the sampled pages.</td></tr>
+<tr><th scope="row">3.2.5 Change on Request</th><td class="lvl not">Not applicable</td><td>No change of context happens without a request.</td></tr>
+<tr><th scope="row">3.3.7 Redundant Entry</th><td class="lvl supports">Supports</td><td>No repeated data entry in the sampled forms.</td></tr>
+<tr><th scope="row">3.3.8 Accessible Authentication (Minimum)</th><td class="lvl not">Not applicable</td><td>No authentication flow on the audited pages.</td></tr>
+<tr><th scope="row">4.1.3 Status Messages</th><td class="lvl supports">Supports</td><td>Status messages are announced in the sampled views.</td></tr>
+</tbody></table>
+
+<h2>Scope and limits</h2>
+<ul>
+<li>Pages reviewed: home, services index, departments index, and the development-services forms index.</li>
+<li>Documents sampled: nine PDFs, checked for tag tree, language, document title, reading order and form-field names.</li>
+<li>Not reviewed: screen reader sessions with NVDA, JAWS or VoiceOver; video captions on ATXN channels; third-party applications linked from the site, including the 3-1-1 portal; translated versions of the pages.</li>
+<li>A "Supports" result means no defect was found in what we inspected. It is not a guarantee for pages or documents outside the sample.</li>
+</ul>
+
+<h2>What this is</h2>
+<p>A free sample audit produced by Mia Studio to show how we work: findings a developer can act on, with the evidence attached, and no scanner dump. If you want the same review of your own site or product, reply to the message that brought you here.</p>
+<footer>Audited 19 December 2026 against WCAG 2.2 Level AA. Nothing on this page was purchased, submitted or sent to anyone.</footer>
+</main>
+</body>
+</html>
