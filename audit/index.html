@@ -71,15 +71,19 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offs
 </tbody></table>
 
 <h2>Seven things to fix</h2>
-<ol>
-<li><strong>Heading levels skip from h2 to h5.</strong> Fix: the six news headlines become h3 under "Recent News", and the section keeps h2. One template edit.</li>
-<li><strong>Duplicate id on the home page.</strong> <code>coa-search-history-block</code> appears twice. Fix: make the second one unique; any label or ARIA reference to it currently resolves to the first.</li>
-<li><strong>Six tap targets under 24px with no spacing.</strong> Fix: 24px minimum height, or 24px of clear space, on the utility bar and footer links. Padding only, no visual change.</li>
-<li><strong>One untagged PDF in the sample.</strong> The contractor list linked from the permits page has no tag tree, no document title and no reading order. Fix: rebuild it from the source table with a tagged export.</li>
-<li><strong>Six form fields with unusable names.</strong> In the Commercial Solar Ready Guidelines the fields are announced as "A", "B", "C", "D", "E" and one with no name at all. Fix: set each field's tooltip to its visible label.</li>
-<li><strong>Wrong document title in a tagged PDF.</strong> The Commissioning Summary Template announces "DSD Application Template". Fix: set the title to the document's own name.</li>
-<li><strong>37px of horizontal overflow at 1280px.</strong> The page is wider than the window at desktop width, so a horizontal scrollbar appears. Fix: find the fixed-width element in the hero and cap it at 100%.</li>
-</ol>
+<p>Each finding names the page, the element and the measurement, so you can confirm it without trusting us. If the city has fixed any of them since 19 December 2026, tell us and we will correct this page.</p>
+<table>
+<caption>Every row was reproduced in a browser or read out of the file itself.</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Where, and how to check it</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><th scope="row">Heading levels jump from h2 to h5</th><td>Home page, the "Recent News" block: an h2 followed by six h5 headlines. View source and search for "Recent News", or run a heading outline in any accessibility extension.</td><td>Make the headlines h3. One template edit.</td></tr>
+<tr><th scope="row">Duplicate id</th><td>Home page: <code>id="coa-search-history-block"</code> appears twice. View source and search the id; the second copy is the one to rename.</td><td>Give the second element a unique id.</td></tr>
+<tr><th scope="row">Six tap targets under 24px with no spacing</th><td>Utility bar and footer links, measured in the rendered page: "Call 3-1-1" 98x16px, "Contact 3-1-1" 102x21, "Submit an online service request" 251x21, "Report a water emergency" 202x21, "Report a power outage" 195x21, and the footer links at 17px high. Each sits closer than 24px to its neighbour, so the 2.5.8 spacing exception does not apply.</td><td>Add padding to reach 24px, or 24px of clear space. No visual redesign.</td></tr>
+<tr><th scope="row">One untagged PDF</th><td>"Third Party Home Performance Testing Contractor List", linked from the permits page (files.constantcontact.com/27515662101/8f052ebd-9454-4096-bb50-bbf55d948536.pdf). Run <code>pdfinfo</code> on it: Tagged: no, no Title, no language.</td><td>Rebuild it from the source table with a tagged export.</td></tr>
+<tr><th scope="row">Six form fields with unusable names</th><td>"Commercial Solar Ready Guidelines" PDF, 12 form fields: <code>GrossRoofArea</code> has no tooltip and <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code> carry a single letter as their only accessible name. Dump the field dictionary in any PDF tool and read the TU entry on each.</td><td>Set each tooltip to the field's visible label.</td></tr>
+<tr><th scope="row">Wrong document title</th><td>"Commissioning Summary Template" PDF announces the title "DSD Application Template" in its file properties.</td><td>Set the title to the document's own name.</td></tr>
+<tr><th scope="row">37px of horizontal overflow at desktop width</th><td>Home page at a 1265px viewport: <code>document.documentElement.scrollWidth</code> is 1302, so a horizontal scrollbar appears. The cause is the hero carousel: <code>.slick-list</code> ends at 1281px and the <code>.coh-slider-item</code> slides run to 1392px.</td><td>Clip the carousel track at 100% width.</td></tr>
+</tbody></table>
 <div class="note">An automated scan of these pages returns around two hundred alerts, most of them false. Every item above was reproduced in a browser or read out of the file itself, and each has a fix a developer can apply without redesigning anything.</div>
 
 <h2>The documents</h2>
