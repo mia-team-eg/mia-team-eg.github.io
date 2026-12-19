@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mia-team-eg.github.io/sitemap.xml
